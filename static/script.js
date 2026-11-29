@@ -165,15 +165,16 @@ function applyDustTilesVisibility() {
     document.getElementById('dust-tiles').classList.toggle('hidden', !showDustTiles());
 }
 
-const DASHBOARD_LAYOUTS = new Set(['bulletin', 'weather', 'board']);
+const DASHBOARD_LAYOUTS = new Set(['original', 'weather']);
 
 function dashboardLayout() {
     const stored = localStorage.getItem('dashboardLayout');
-    return DASHBOARD_LAYOUTS.has(stored) ? stored : 'bulletin';
+    return DASHBOARD_LAYOUTS.has(stored) ? stored : 'original';
 }
 
 function applyDashboardLayout(layout = dashboardLayout()) {
     document.querySelector('.dashboard').dataset.layout = layout;
+    document.body.dataset.dashboardLayout = layout;
 }
 
 function setDashboardLayout(layout) {

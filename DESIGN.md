@@ -4,15 +4,14 @@ The dashboard is an Operate surface for household members checking live indoor-a
 
 ## Presentation modes
 
-- **Apartment Air Bulletin** is the default. Warm paper, evergreen ink, and brass accents frame the AQI as the primary reading, with pollutants and room conditions alongside it.
-- **Indoor Weather Brief** uses a cool blue palette and ruled reading groups to present indoor conditions as a compact weather report.
-- **Live Readings Board** uses a slate palette, denser measurement rows, and aligned comparison areas for quick scanning.
+- **Original view** is the default and preserves the pre-redesign AQD layout and colors.
+- **Indoor Weather Brief** uses cool blue tones, compact ruled reading groups, and a narrower content width for a concise weather-report feel.
 
-All modes reuse the same readings, gauges, controls, and sensor settings. The selected mode is stored per browser under `dashboardLayout`; it defaults to `bulletin` and can be changed in Settings → Display. Restoring defaults also clears this browser-specific choice.
+Both modes reuse the same readings, gauges, controls, and sensor settings. The selected mode is stored per browser under `dashboardLayout`; it defaults to `original` and can be changed in Settings → Display. Restoring defaults also clears this browser-specific choice.
 
 ## Responsive behavior
 
-At desktop widths, each mode uses its distinct composition while keeping sensor measurements visible. The Live Readings Board stacks at tablet widths to preserve comfort-index readability; all modes use a single-column composition on narrow mobile screens. No mode hides readings or requires horizontal page scrolling.
+At desktop widths, the Weather Brief stays within an 800px dashboard and keeps the AQI centered between sensor groups. Both modes use the original mobile stacking behavior, keeping readings visible without horizontal page scrolling.
 
 ## Shared visual behavior
 
