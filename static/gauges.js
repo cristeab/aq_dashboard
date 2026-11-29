@@ -199,21 +199,26 @@ class BarGauge {
 		}
 
 		this.ticks.innerHTML = '';
-		const width = this.track.getBoundingClientRect().width || 240;
-		let previous = -Infinity;
 		ticks.forEach(tick => {
 			// a tick is a value, or {value, label} (e.g. converted to °F, formatted for the language)
 			const value = typeof tick === 'object' ? tick.value : tick;
-			const x = position(value) / 100 * width;
-			if (x - previous < 26) {
-				return; // would overlap the previous label
-			}
-			previous = x;
 			const label = document.createElement('span');
 			label.className = 'bar-tick';
 			label.textContent = typeof tick === 'object' ? tick.label : formatTick(tick);
 			label.style.left = `${position(value)}%`;
 			this.ticks.appendChild(label);
+
+			const bounds = label.getBoundingClientRect();
+			const overlaps = [...this.ticks.children].some(other => {
+				if (other === label) {
+					return false;
+				}
+				const otherBounds = other.getBoundingClientRect();
+				return bounds.left < otherBounds.right + 4 && bounds.right + 4 > otherBounds.left;
+			});
+			if (overlaps) {
+				label.remove();
+			}
 		});
 	}
 }
