@@ -138,9 +138,9 @@ Particle Count Measurements (from PMSA007 sensors):
 
 -	PM10+(0.1L) Number of particles larger than 10 microns per 0.1 liter of air
 
-The settings page lets users configure monitoring profiles, sensor health tracking, language, theme, temperature units, color scheme, and dust-sensor visibility.
-
 The notification list shown in the right image is sorted by timestamp in descending order and can be accessed by clicking the bell icon.
+
+The settings page lets users configure monitoring profiles, sensor health tracking, language, theme, temperature units, color scheme, and dust-sensor visibility.
 
 ## Reference
 
