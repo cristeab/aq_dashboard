@@ -1636,28 +1636,61 @@ body.dark-theme[data-dashboard-layout="weather"] {
     width: fit-content;
     max-width: 100%;
     margin: 8px auto 10px;
-    grid-template-columns: max-content 240px max-content;
+    grid-template-columns: 144px 240px 144px;
     column-gap: 12px;
     row-gap: 6px;
   }
 
   .dashboard[data-layout="weather"] .main-display .sensor-left,
   .dashboard[data-layout="weather"] .main-display .sensor-right {
-    width: auto;
+    width: 100%;
     min-width: 0;
     justify-self: stretch;
     gap: 4px;
   }
 
   .dashboard[data-layout="weather"] .main-display .reading {
-    width: auto;
+    width: 100%;
     box-sizing: border-box;
-    justify-content: flex-start;
+    align-items: center;
     min-height: 24px;
     padding: 2px 0;
     border-bottom: 1px solid var(--border-color);
     font-size: 0.95rem;
     white-space: nowrap;
+  }
+
+  .dashboard[data-layout="weather"] .main-display .sensor-left .reading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content 14px 14px;
+    gap: 2px;
+  }
+
+  .dashboard[data-layout="weather"] .main-display .sensor-right .reading {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr) 14px 14px;
+    gap: 2px;
+  }
+
+  .dashboard[data-layout="weather"] .main-display .sensor-left .reading-label,
+  .dashboard[data-layout="weather"] .main-display .sensor-right .reading-label,
+  .dashboard[data-layout="weather"] .main-display .sensor-right .reading-icon {
+    grid-column: 1;
+  }
+
+  .dashboard[data-layout="weather"] .main-display .reading-value {
+    grid-column: 2;
+    justify-self: end;
+  }
+
+  .dashboard[data-layout="weather"] .main-display .sensor-left .cat-badge,
+  .dashboard[data-layout="weather"] .main-display .sensor-right .cat-badge {
+    grid-column: 3;
+  }
+
+  .dashboard[data-layout="weather"] .main-display .sensor-left .sensor-flag,
+  .dashboard[data-layout="weather"] .main-display .sensor-right .sensor-flag {
+    grid-column: 4;
   }
 
   .dashboard[data-layout="weather"] .main-display .sensor-right .temp-humidity > * {
@@ -1694,6 +1727,12 @@ body.dark-theme[data-dashboard-layout="weather"] {
     border-top: 1px solid var(--border-color);
     padding-top: 6px;
   }
+}
+
+.dashboard[data-layout="weather"] .comfort-display {
+  max-width: 420px;
+  margin-right: auto;
+  margin-left: auto;
 }
 
 @media (max-width: 768px) {
