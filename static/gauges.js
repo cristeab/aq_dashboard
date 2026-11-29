@@ -78,7 +78,7 @@ class ArcGauge {
 		});
 		// outline and separators: light colors (yellow) keep a 3:1 contrast with the background
 		if (bands.length) {
-			const style = getComputedStyle(document.body);
+			const style = getComputedStyle(this.container);
 			ctx.strokeStyle = style.getPropertyValue('--gauge-outline') || 'rgba(0, 0, 0, 0.45)';
 			ctx.lineWidth = 1;
 			const first = this.angle(bands[0].from);
@@ -109,7 +109,7 @@ class ArcGauge {
 			ctx.lineTo(center + outer * Math.cos(angle), center + outer * Math.sin(angle));
 			ctx.lineWidth = 3;
 			ctx.lineCap = 'round';
-			ctx.strokeStyle = getComputedStyle(document.body).getPropertyValue('--tick-mark-color');
+			ctx.strokeStyle = getComputedStyle(this.container).getPropertyValue('--tick-mark-color');
 			ctx.stroke();
 			ctx.restore();
 		}

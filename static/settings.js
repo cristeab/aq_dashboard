@@ -517,9 +517,10 @@ async function restoreDefaults() {
     } catch (error) {
         showSettingsError(error.message);
     }
-    ['temperatureUnit', 'palette', 'showDustTiles'].forEach(key => localStorage.removeItem(key));
+    ['temperatureUnit', 'palette', 'showDustTiles', 'dashboardLayout'].forEach(key => localStorage.removeItem(key));
     applyDustTilesVisibility();
     applyPalette();
+    applyDashboardLayout();
     rerender();
     buildSettingsSections();
 }
@@ -535,6 +536,7 @@ function buildSettingsSections() {
     document.getElementById('show-dust-tiles').checked = showDustTiles();
     document.getElementById('temperature-unit-select').value = temperatureUnit();
     document.getElementById('palette-select').value = palette();
+    document.getElementById('dashboard-layout-select').value = dashboardLayout();
 }
 
 // ---------------------------------------------------------------- tabs
@@ -647,6 +649,9 @@ function initSettings() {
         applyPalette();
         rerender();
         buildSettingsSections();
+    });
+    document.getElementById('dashboard-layout-select').addEventListener('change', event => {
+        setDashboardLayout(event.target.value);
     });
     document.getElementById('restore-defaults').addEventListener('click', restoreDefaults);
 }

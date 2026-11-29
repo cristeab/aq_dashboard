@@ -165,6 +165,28 @@ function applyDustTilesVisibility() {
     document.getElementById('dust-tiles').classList.toggle('hidden', !showDustTiles());
 }
 
+const DASHBOARD_LAYOUTS = new Set(['bulletin', 'weather', 'board']);
+
+function dashboardLayout() {
+    const stored = localStorage.getItem('dashboardLayout');
+    return DASHBOARD_LAYOUTS.has(stored) ? stored : 'bulletin';
+}
+
+function applyDashboardLayout(layout = dashboardLayout()) {
+    document.querySelector('.dashboard').dataset.layout = layout;
+}
+
+function setDashboardLayout(layout) {
+    if (!DASHBOARD_LAYOUTS.has(layout)) {
+        throw new RangeError(`Unsupported dashboard layout: ${layout}`);
+    }
+    localStorage.setItem('dashboardLayout', layout);
+    applyDashboardLayout(layout);
+    if (aqiGauge) {
+        renderIndices();
+    }
+}
+
 // ---------------------------------------------------------------- categories
 
 const POLLUTANT_LABELS = { pm25: 'PM2.5', pm10: 'PM10', o3: 'O₃', no2: 'NO₂', co: 'CO', co2: 'CO₂' };
@@ -702,23 +724,6 @@ function translatePage() {
 document.addEventListener('DOMContentLoaded', async function () {
     await initTranslations();
 
-    const header = document.querySelector('.header');
-    const tilesMatrix = document.getElementById('dust-tiles');
-    const alignHeaderRule = () => {
-        const width = tilesMatrix.getBoundingClientRect().width;
-        if (width > 0) {
-            header.style.setProperty('--tiles-matrix-width', `${width}px`);
-            const rightInset = Math.max(0, (header.getBoundingClientRect().width - width) / 2);
-            header.style.setProperty('--tiles-matrix-right-inset', `${rightInset}px`);
-        }
-    };
-    alignHeaderRule();
-    if (globalThis.ResizeObserver) {
-        new ResizeObserver(alignHeaderRule).observe(tilesMatrix);
-    } else {
-        globalThis.addEventListener('resize', alignHeaderRule);
-    }
-
     function setTheme(theme) {
         document.body.classList.toggle('dark-theme', theme === 'dark');
         localStorage.setItem('theme', theme);
@@ -747,6 +752,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     applyPalette();
     const savedTheme = localStorage.getItem('theme');
     setTheme(savedTheme || (globalThis.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+    applyDashboardLayout();
     await updateLanguage(currentLanguage);
     document.getElementById('theme-toggle-btn').addEventListener('click', () =>
         setTheme(document.body.classList.contains('dark-theme') ? 'light' : 'dark'));
