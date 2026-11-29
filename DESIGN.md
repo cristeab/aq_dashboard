@@ -11,7 +11,7 @@ Both modes reuse the same readings, gauges, controls, and sensor settings. The s
 
 ## Responsive behavior
 
-At desktop widths, the Weather Brief stays within a 600px dashboard. Dust tiles size to their labels and readings; balanced 144px sensor columns keep the AQI gauge centered, center readings within each column, and align status icons at the right edge. The Thom DI bar is capped at 420px, where scale labels remain legible without suppressing nearby boundaries such as 15. Both modes keep mobile content within the viewport.
+At desktop widths, the Weather Brief stays within a 600px dashboard. Dust tiles size to their labels and readings; equal 144px sensor columns keep the AQI gauge centered and use matching reading tracks, with values left-aligned and status icons at the right edge. The Thom DI bar is capped at 420px, where scale labels remain legible without suppressing nearby boundaries such as 15. Both modes keep mobile content within the viewport.
 
 ## Shared visual behavior
 

@@ -1662,13 +1662,13 @@ body.dark-theme[data-dashboard-layout="weather"] {
 
   .dashboard[data-layout="weather"] .main-display .sensor-left .reading {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 14px 14px;
+    grid-template-columns: 40px minmax(0, 1fr) 14px 14px;
     gap: 2px;
   }
 
   .dashboard[data-layout="weather"] .main-display .sensor-right .reading {
     display: grid;
-    grid-template-columns: max-content minmax(0, 1fr) 14px 14px;
+    grid-template-columns: 40px minmax(0, 1fr) 14px 14px;
     gap: 2px;
   }
 
@@ -1678,17 +1678,13 @@ body.dark-theme[data-dashboard-layout="weather"] {
     grid-column: 1;
   }
 
-  .dashboard[data-layout="weather"] .main-display .sensor-left .label-voc {
-    letter-spacing: -0.03em;
-  }
-
   .dashboard[data-layout="weather"] .main-display .reading-value {
-    grid-column: 1 / -1;
-    justify-self: center;
+    grid-column: 2;
+    justify-self: start;
   }
 
   .dashboard[data-layout="weather"] .main-display .sensor-left .cat-badge {
-    grid-column: 2;
+    grid-column: 3;
   }
 
   .dashboard[data-layout="weather"] .main-display .sensor-right .cat-badge {
@@ -1696,7 +1692,7 @@ body.dark-theme[data-dashboard-layout="weather"] {
   }
 
   .dashboard[data-layout="weather"] .main-display .sensor-left .sensor-flag {
-    grid-column: 3;
+    grid-column: 4;
   }
 
   .dashboard[data-layout="weather"] .main-display .sensor-right .sensor-flag {
@@ -1704,7 +1700,7 @@ body.dark-theme[data-dashboard-layout="weather"] {
   }
 
   .dashboard[data-layout="weather"] .main-display .sensor-left .reading:not(:has(.sensor-flag:not([hidden]))) .cat-badge {
-    grid-column: 3;
+    grid-column: 4;
   }
 
   .dashboard[data-layout="weather"] .main-display .sensor-right .reading:not(:has(.sensor-flag:not([hidden]))) .cat-badge {
