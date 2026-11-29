@@ -5,13 +5,13 @@ The dashboard is an Operate surface for household members checking live indoor-a
 ## Presentation modes
 
 - **Original view** is the default and preserves the pre-redesign AQD layout and colors.
-- **Indoor Weather Brief** uses cool blue tones, compact ruled reading groups, and a tighter 760px content width for a concise weather-report feel.
+- **Indoor Weather Brief** uses cool blue tones, compact ruled reading groups, and a wider desktop composition to use available screen space.
 
 Both modes reuse the same readings, gauges, controls, and sensor settings. The selected mode is stored per browser under `dashboardLayout`; it defaults to `original` and can be changed in Settings → Display. Restoring defaults also clears this browser-specific choice.
 
 ## Responsive behavior
 
-At desktop widths, the Weather Brief stays within a 760px dashboard and keeps the AQI centered between compact sensor groups. Both modes use the original mobile stacking behavior, keeping readings visible without horizontal page scrolling.
+At desktop widths, the Weather Brief stays within a 1000px dashboard, with an 880px AQI-centered reading row and compact dust tiles. Both modes use the original mobile stacking behavior, keeping readings visible without horizontal page scrolling.
 
 ## Shared visual behavior
 

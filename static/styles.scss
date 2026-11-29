@@ -1612,22 +1612,34 @@ body.dark-theme[data-dashboard-layout="weather"] {
 }
 
 .dashboard[data-layout="weather"] {
-  max-width: 760px;
+  max-width: 1000px;
   padding-right: 20px;
   padding-left: 20px;
 }
 
 .dashboard[data-layout="weather"] .header,
-.dashboard[data-layout="weather"] .sensor-data,
 .dashboard[data-layout="weather"] .footer {
   width: 100%;
-  max-width: 720px;
+  max-width: 960px;
+}
+
+.dashboard[data-layout="weather"] > main {
+  width: 100%;
+}
+
+.dashboard[data-layout="weather"] .sensor-data {
+  width: 100%;
+  max-width: 860px;
+  margin-right: auto;
+  margin-left: auto;
 }
 
 .dashboard[data-layout="weather"] .main-display {
-  width: fit-content;
-  grid-template-columns: 190px 240px 190px;
-  column-gap: 8px;
+  width: 100%;
+  max-width: 880px;
+  margin: 8px auto 10px;
+  grid-template-columns: minmax(0, 1fr) 240px minmax(0, 1fr);
+  column-gap: 12px;
   row-gap: 6px;
 }
 
@@ -1640,6 +1652,9 @@ body.dark-theme[data-dashboard-layout="weather"] {
 }
 
 .dashboard[data-layout="weather"] .main-display .reading {
+  width: 100%;
+  box-sizing: border-box;
+  justify-content: space-between;
   min-height: 24px;
   padding: 2px 0;
   border-bottom: 1px solid var(--border-color);
@@ -1672,6 +1687,7 @@ body.dark-theme[data-dashboard-layout="weather"] {
 
   .dashboard[data-layout="weather"] .main-display {
     width: 100%;
+    max-width: none;
   }
 }
 
