@@ -13,7 +13,7 @@ OWN-WORLD: Keep the original view's established palette and composition unchange
 
 STORY: Preserve the original AQI, pollutant, room-condition, Thom Discomfort Index, and dust sensor presentation as the default. In Settings > Display, offer only Original view and Indoor Weather Brief. Keep units, category badges, sensor-health flags, notifications, language, theme, and dust visibility intact. Refresh readings in place without changing sensor data or account settings.
 
-FIRST VIEWPORT: Original view must match the pre-redesign dashboard. The Weather Brief uses a 1000px desktop dashboard, with an 880px AQI-centered row between pollutant and room-condition groups, followed by compact dust readings. Use cool blue light and dark palettes with sufficient foreground and muted-text contrast. At 768px and below, retain the original mobile stacking and keep all readings accessible without horizontal scrolling.
+FIRST VIEWPORT: Original view must match the pre-redesign dashboard. The Weather Brief uses a content-sized desktop layout capped at 600px: dust tiles fit their labels and readings, and the AQI-centered row, header, and footer stay close to their content. Use cool blue light and dark palettes with sufficient foreground and muted-text contrast. At 768px and below, retain the original mobile stacking and keep all readings accessible without horizontal scrolling.
 
 FORM: Two browser-persistent presentation choices: Original view (default) and Indoor Weather Brief. Both reuse the same data and controls; existing sensor settings are unaffected.
 
