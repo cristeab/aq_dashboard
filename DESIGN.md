@@ -188,6 +188,7 @@ Primary containers use 12px corners, with 16px corners reserved for large dialog
 ### Dust Tiles
 - **Shape:** 12px corners in the Original layout; 4px corners and no shadow in the Weather Brief.
 - **Content:** uppercase 0.75rem title, then precise 1.15rem values.
+- **Section headings:** concentration and particle-count labels share a mixed-case style beneath the uppercase sensor-group heading.
 - **State:** hover translates upward 5px and scales 1.03 in the Original layout.
 - **Accessibility:** each value includes a visually hidden, localized Sensor 1 or Sensor 2 label; visible tiles remain unchanged.
 

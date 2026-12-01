@@ -1936,7 +1936,7 @@ body.dark-theme[data-dashboard-layout="weather"] {
   margin: 4px 0 0;
 }
 
-.dashboard[data-layout="reading-board"] .sensor-data .sensor-row > .dust-concentration-heading {
+.dashboard[data-layout="reading-board"] .sensor-data .sensor-row > .dust-section-heading {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -1945,7 +1945,7 @@ body.dark-theme[data-dashboard-layout="weather"] {
   row-gap: 4px;
 }
 
-.dashboard[data-layout="reading-board"] .sensor-data .dust-concentration-heading > span:first-child {
+.dashboard[data-layout="reading-board"] .sensor-data .dust-section-heading > span:first-child {
   text-transform: none;
 }
 
