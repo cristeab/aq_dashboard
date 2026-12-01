@@ -1982,14 +1982,14 @@ body.dark-theme[data-dashboard-layout="weather"] {
   }
 
   .dashboard[data-layout="reading-board"] .main-display {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: auto;
     grid-template-areas:
-      "aqi"
-      "comfort"
-      "pollutants"
-      "conditions";
+      "aqi aqi"
+      "comfort comfort"
+      "pollutants conditions";
     row-gap: 12px;
+    column-gap: 16px;
     width: 100%;
     max-width: 100%;
   }
@@ -2000,6 +2000,8 @@ body.dark-theme[data-dashboard-layout="weather"] {
 
   .dashboard[data-layout="reading-board"] .main-display .comfort-display {
     justify-self: center;
+    max-width: 340px;
+    width: calc(100% - 16px);
   }
 
   .dashboard[data-layout="reading-board"] .main-display .sensor-left,
@@ -2011,6 +2013,17 @@ body.dark-theme[data-dashboard-layout="weather"] {
     grid-template-columns: repeat(2, fit-content(180px));
     gap: 8px;
     width: fit-content;
+  }
+}
+
+@media (max-width: 319px) {
+  .dashboard[data-layout="reading-board"] .main-display {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "aqi"
+      "comfort"
+      "pollutants"
+      "conditions";
   }
 }
 
