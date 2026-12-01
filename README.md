@@ -142,6 +142,8 @@ The notification list shown in the right image is sorted by timestamp in descend
 
 The settings page lets users configure monitoring profiles, sensor health tracking, language, theme, temperature units, color scheme, and dust-sensor visibility.
 
+The dashboard offers multiple layout profiles: Overview, Weather Brief, and Reading Board. Switch between them in Settings, Display under **Dashboard layout**; Overview is the default layout.
+
 ## Reference
 
 https://cristeab.medium.com/building-an-air-quality-monitoring-station-ba74098f0528
