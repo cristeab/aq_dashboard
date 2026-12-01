@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T12:20:43+02:00",
+  "title": "Design System: Air Quality Dashboard",
+  "extensions": {
+    "colorMeta": {
+      "page-light": {
+        "role": "neutral",
+        "displayName": "Light Page",
+        "canonical": "#f4f4f4"
+      },
+      "surface-light": {
+        "role": "neutral",
+        "displayName": "Light Surface",
+        "canonical": "#ffffff"
+      },
+      "text-light": {
+        "role": "neutral",
+        "displayName": "Light Text",
+        "canonical": "#000000"
+      },
+      "muted-light": {
+        "role": "neutral",
+        "displayName": "Light Muted Text",
+        "canonical": "#595e63"
+      },
+      "weather-page": {
+        "role": "neutral",
+        "displayName": "Weather Brief Page",
+        "canonical": "#eaf3f7"
+      },
+      "weather-accent": {
+        "role": "primary",
+        "displayName": "Weather Brief Blue",
+        "canonical": "#278ead"
+      },
+      "warning": {
+        "role": "status",
+        "displayName": "Sensor Warning",
+        "canonical": "#8a6d00"
+      },
+      "alarm": {
+        "role": "status",
+        "displayName": "Sensor Alarm",
+        "canonical": "#c42b1c"
+      }
+    },
+    "shadows": [
+      {
+        "name": "reading-chip",
+        "value": "0 4px 10px rgba(0, 0, 0, 0.05)",
+        "purpose": "Lift compact mobile sensor chips."
+      },
+      {
+        "name": "dust-tile",
+        "value": "0 4px 12px rgba(0, 0, 0, 0.03)",
+        "purpose": "Provide subtle depth for particulate tiles."
+      },
+      {
+        "name": "panel",
+        "value": "0 8px 32px rgba(0, 0, 0, 0.15)",
+        "purpose": "Lift menus, notifications, and overlays."
+      },
+      {
+        "name": "dialog",
+        "value": "0 16px 48px rgba(0, 0, 0, 0.3)",
+        "purpose": "Separate the settings dialog from the dashboard."
+      }
+    ],
+    "motion": [
+      {
+        "name": "tile-hover",
+        "value": "transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.25s ease",
+        "purpose": "Lift dust tiles in the Original layout."
+      },
+      {
+        "name": "bar-marker",
+        "value": "left 0.6s ease",
+        "purpose": "Move live comfort markers smoothly."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "480px"
+      },
+      {
+        "name": "compact",
+        "value": "600px"
+      },
+      {
+        "name": "mobile",
+        "value": "768px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Icon Button",
+      "kind": "button",
+      "refersTo": "icon-button",
+      "description": "A circular utility action for settings, notifications, theme, or logout.",
+      "html": "<button class=\"ds-icon-button\" type=\"button\" aria-label=\"Settings\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19 12h2M3 12h2M12 3v2M12 19v2\"/></svg></button>",
+      "css": ".ds-icon-button { width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border: none; border-radius: 50%; background: transparent; color: #000; cursor: pointer; transition: background-color 0.2s, transform 0.2s; } .ds-icon-button:hover { background: rgba(128, 128, 128, 0.15); } .ds-icon-button:focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }"
+    },
+    {
+      "name": "Dust Tile",
+      "kind": "card",
+      "refersTo": "dust-tile",
+      "description": "A compact particulate measurement tile.",
+      "html": "<article class=\"ds-dust-tile\"><p class=\"ds-dust-title\">PM2.5</p><p class=\"ds-dust-value\">12.4</p></article>",
+      "css": ".ds-dust-tile { min-width: 100px; min-height: 85px; display: flex; flex-direction: column; justify-content: center; text-align: center; box-sizing: border-box; padding: 12px 8px; border: 1px solid #e2e2e8; border-radius: 12px; background: #ffffff; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03); transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.25s ease; } .ds-dust-tile:hover { transform: translateY(-5px) scale(1.03); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1); } .ds-dust-title { margin: 0 0 6px; color: #595e63; font: 600 0.75rem/1.2 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; letter-spacing: 0.05em; } .ds-dust-value { margin: 2px 0; color: #000; font: 700 1.15rem/1.2 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }"
+    },
+    {
+      "name": "Settings Tab",
+      "kind": "chip",
+      "refersTo": "settings-tab",
+      "description": "A pill-shaped settings category selector.",
+      "html": "<div class=\"ds-settings-tabs\" role=\"tablist\"><button class=\"ds-settings-tab\" type=\"button\" role=\"tab\" aria-selected=\"false\">Profiles</button><button class=\"ds-settings-tab ds-settings-tab-active\" type=\"button\" role=\"tab\" aria-selected=\"true\">Display</button></div>",
+      "css": ".ds-settings-tabs { display: flex; gap: 6px; flex-wrap: wrap; } .ds-settings-tab { min-height: 32px; padding: 6px 12px; border: 1px solid #e2e2e8; border-radius: 999px; background: #fff; color: #000; font: 600 0.86rem/1 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; cursor: pointer; } .ds-settings-tab:hover { background: rgba(128, 128, 128, 0.15); } .ds-settings-tab-active { border-color: #0b6fa4; background: #0b6fa4; color: #fff; } .ds-settings-tab:focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }"
+    },
+    {
+      "name": "Settings Button",
+      "kind": "button",
+      "refersTo": "settings-button",
+      "description": "A compact rectangular action inside settings.",
+      "html": "<button class=\"ds-settings-button\" type=\"button\">Apply</button>",
+      "css": ".ds-settings-button { padding: 7px 14px; border: 1px solid #e2e2e8; border-radius: 8px; background: #fff; color: #000; font: 500 0.88rem/1.2 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; cursor: pointer; } .ds-settings-button:hover { background: rgba(128, 128, 128, 0.15); } .ds-settings-button:focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }"
+    },
+    {
+      "name": "Sensor Reading",
+      "kind": "custom",
+      "refersTo": "reading",
+      "description": "A labeled live reading with a status badge and precise value.",
+      "html": "<div class=\"ds-reading\"><span class=\"ds-reading-label\">NO<sub>2</sub></span><strong class=\"ds-reading-value\">18 ppb</strong><span class=\"ds-status\" aria-label=\"Good\"></span></div>",
+      "css": ".ds-reading { display: grid; grid-template-columns: 40px minmax(0, 1fr) 16px; align-items: center; gap: 2px; min-height: 24px; padding: 2px 0; border-bottom: 1px solid #b8cbd4; font: 500 0.95rem/1.2 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; } .ds-reading-label { color: #a6432c; font-weight: 700; } .ds-reading-value { justify-self: start; font-weight: 700; font-variant-numeric: tabular-nums; } .ds-status { width: 14px; height: 14px; border: 1px solid rgba(24, 55, 74, 0.6); border-radius: 50%; background: #56B4E9; }"
+    },
+    {
+      "name": "Comfort Gauge",
+      "kind": "custom",
+      "refersTo": "comfort-display",
+      "description": "The segmented Thom comfort bar with a live marker.",
+      "html": "<div class=\"ds-comfort\"><div class=\"ds-comfort-head\"><span>THOM DISCOMFORT INDEX</span><strong>19.4</strong></div><div class=\"ds-comfort-bar\"><span class=\"ds-comfort-segment ds-cold\"></span><span class=\"ds-comfort-segment ds-good\"></span><span class=\"ds-comfort-segment ds-warm\"></span><span class=\"ds-comfort-marker\"></span></div></div>",
+      "css": ".ds-comfort { width: min(420px, 100%); } .ds-comfort-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; color: #18374a; font-size: 0.75rem; } .ds-comfort-head strong { font-size: 1.15rem; } .ds-comfort-bar { position: relative; height: 12px; border-radius: 6px; overflow: visible; } .ds-comfort-segment { position: absolute; top: 0; height: 12px; box-shadow: inset 0 0 0 1px rgba(24, 55, 74, 0.55); } .ds-cold { left: 0; width: 25%; border-radius: 6px 0 0 6px; background: #56B4E9; } .ds-good { left: 25%; width: 50%; background: #56AF31; } .ds-warm { left: 75%; width: 25%; border-radius: 0 6px 6px 0; background: #E69F00; } .ds-comfort-marker { position: absolute; left: 58%; top: -5px; width: 3px; height: 22px; border-radius: 2px; background: #18374a; box-shadow: 0 0 0 1.5px #f8fcfd; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Indoor Weather Brief",
+    "overview": "The dashboard is a quietly precise indoor-air instrument panel for household members. It favors compact readings, direct values, calm surfaces, and recognizable gauge shapes over decorative dashboard cards.",
+    "keyCharacteristics": [
+      "Live readings are dense but still scan at a glance.",
+      "Measurements use direct labels and precise values.",
+      "Light and dark themes share hierarchy while changing surfaces.",
+      "Status is communicated with both color and shape."
+    ],
+    "rules": [
+      {
+        "name": "The Status Is Shape Rule",
+        "body": "Status never relies on hue alone.",
+        "section": "colors"
+      },
+      {
+        "name": "The Readable Value Rule",
+        "body": "Keep full units and precise values visible.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Reading tracks and compact weather layouts use borders instead of shadows.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Preserve the full value, unit, category, and sensor-health meaning together.",
+      "Use both shape and color for category and alarm state.",
+      "Keep the 240px AQI gauge and compact side readings balanced.",
+      "Support light, dark, Original, and Weather Brief combinations."
+    ],
+    "donts": [
+      "Do not replace the AQI arc or Thom Discomfort Index bar with generic progress rings.",
+      "Do not add a decorative card for every reading.",
+      "Do not use one-sided accent bars on panels.",
+      "Do not use shadows as grouping in the compact Weather Brief.",
+      "Do not move the login UI into the dashboard redesign."
+    ]
+  }
+}

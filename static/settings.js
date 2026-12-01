@@ -592,24 +592,22 @@ function initSettingsTabs() {
 }
 
 function alignDashboardPanels() {
-    const contentRect = document.getElementById('comfort-display').getBoundingClientRect();
+    const contentRect = document.querySelector('.main-display').getBoundingClientRect();
     const footerRect = document.querySelector('.footer').getBoundingClientRect();
     const notificationsButton = document.getElementById('notifications-btn');
     const notificationTop = notificationsButton.getBoundingClientRect().bottom;
-    const footerBottom = footerRect.bottom + 6;
-    const panelBottom = notificationTop + (footerBottom - notificationTop);
+    const panelBottom = Math.min(footerRect.bottom + 6, window.innerHeight - 12);
     const root = document.documentElement;
     root.style.setProperty('--dashboard-panel-top', `${Math.ceil(notificationTop)}px`);
     root.style.setProperty('--dashboard-panel-left', `${Math.ceil(contentRect.left)}px`);
     root.style.setProperty('--dashboard-panel-right', `${Math.ceil(window.innerWidth - contentRect.right)}px`);
-    root.style.setProperty('--dashboard-panel-bottom', `${Math.ceil(window.innerHeight - panelBottom)}px`);
+    root.style.setProperty('--dashboard-panel-bottom', `${Math.max(12, Math.ceil(window.innerHeight - panelBottom))}px`);
 }
 
 window.alignDashboardPanels = alignDashboardPanels;
 
 async function openSettings() {
     const dialog = document.getElementById('settings-dialog');
-    alignDashboardPanels();
     showSettingsError('');
     try {
         deviceSettings = await fetchJson('api/settings');
@@ -618,6 +616,7 @@ async function openSettings() {
     }
     buildSettingsSections();
     selectSettingsTab(selectedSettingsTab());
+    alignDashboardPanels();
     if (!dialog.open) {
         dialog.showModal();
         document.querySelector('#settings-dialog [role="tab"][aria-selected="true"]').focus();
@@ -629,6 +628,11 @@ function initSettings() {
     initSettingsTabs();
     document.getElementById('settings-btn').addEventListener('click', openSettings);
     document.getElementById('settings-close').addEventListener('click', () => dialog.close());
+    window.addEventListener('resize', () => {
+        if (dialog.open) {
+            alignDashboardPanels();
+        }
+    });
     // close when clicking on the backdrop
     dialog.addEventListener('click', event => {
         if (event.target === dialog) {
@@ -652,6 +656,7 @@ function initSettings() {
     });
     document.getElementById('dashboard-layout-select').addEventListener('change', event => {
         setDashboardLayout(event.target.value);
+        alignDashboardPanels();
     });
     document.getElementById('restore-defaults').addEventListener('click', restoreDefaults);
 }

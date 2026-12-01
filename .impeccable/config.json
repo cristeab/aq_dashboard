@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "static/index.html"
+        ],
+        "createdAt": "2026-12-01T11:42:20.486Z",
+        "reason": "Agent: static scan cannot resolve the root-served stylesheet at /static/styles.css from static/index.html"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "static/styles.scss"
+        ],
+        "createdAt": "2026-12-01T11:42:20.515Z",
+        "reason": "Agent: the existing login-info styling is outside scope and the user required the login screen to remain unchanged"
+      }
+    ]
+  }
+}

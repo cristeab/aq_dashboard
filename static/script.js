@@ -165,7 +165,7 @@ function applyDustTilesVisibility() {
     document.getElementById('dust-tiles').classList.toggle('hidden', !showDustTiles());
 }
 
-const DASHBOARD_LAYOUTS = new Set(['original', 'weather']);
+const DASHBOARD_LAYOUTS = new Set(['original', 'weather', 'reading-board']);
 
 function dashboardLayout() {
     const stored = localStorage.getItem('dashboardLayout');
@@ -184,7 +184,7 @@ function setDashboardLayout(layout) {
     localStorage.setItem('dashboardLayout', layout);
     applyDashboardLayout(layout);
     if (aqiGauge) {
-        renderIndices();
+        rerender();
     }
 }
 
@@ -517,8 +517,9 @@ function updateDashboard(data) {
     const pm = [['pm1.0', 'pm10'], ['pm2.5', 'pm25'], ['pm10', 'pm100']];
     const counts = [['pm0.3plus', 'pm03plus'], ['pm0.5plus', 'pm05plus'], ['pm1.0plus', 'pm10plus'],
         ['pm2.5plus', 'pm25plus'], ['pm5.0plus', 'pm50plus'], ['pm10plus', 'pm100plus']];
+    const concentrationUnit = dashboardLayout() === 'reading-board' ? '' : 'µg/m³';
     [0, 1].forEach(i => {
-        pm.forEach(([id, key]) => updateTile(`${id}_${i}`, data[`${key}_${i}`], 'µg/m³'));
+        pm.forEach(([id, key]) => updateTile(`${id}_${i}`, data[`${key}_${i}`], concentrationUnit));
         counts.forEach(([id, key]) => updateTile(`${id}_${i}`, data[`${key}_${i}`], ''));
     });
 

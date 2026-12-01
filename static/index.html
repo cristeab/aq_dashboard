@@ -61,7 +61,8 @@
             </header>
             <main id="main">
             <div class="main-display">
-                <div class="sensor-left">
+                <section class="sensor-left" aria-labelledby="air-pollutants-heading">
+                    <h2 class="reading-group-title" id="air-pollutants-heading" data-i18n="layout_air_pollutants">Air pollutants</h2>
                     <div class="temp-humidity reading" data-sensor="zmod4510">
                         <span class="reading-label label-no2">NO<sub>2</sub></span>
                         <span class="reading-value" id="no2-value"></span>
@@ -102,7 +103,7 @@
                         <span class="reading-value" id="radon-value"></span>
                         <span class="sensor-flag" data-flag="airthings" role="img" hidden><svg class="icon" aria-hidden="true"><use href="#i-flag"></use></svg></span>
                     </div>
-                </div>
+                </section>
                 <!-- Air quality index gauge -->
                 <div class="aqi-display" id="aqi-gauge">
                     <canvas id="aqi-arc" width="240" height="240" role="img" aria-label=""></canvas>
@@ -112,7 +113,8 @@
                         <p id="aqi-label"></p>
                     </div>
                 </div>
-                <div class="sensor-right">
+                <section class="sensor-right" aria-labelledby="room-conditions-heading">
+                    <h2 class="reading-group-title" id="room-conditions-heading" data-i18n="layout_room_conditions">Room conditions</h2>
                     <div class="temp-humidity reading" data-sensor="bme688">
                         <svg class="icon reading-icon ic-temp" aria-hidden="true"><use href="#i-thermometer"></use></svg>
                         <span class="sr-only" data-i18n="label_temperature"></span>
@@ -150,8 +152,8 @@
                         <span class="cat-badge" id="dot-uv" role="img" hidden></span>
                         <span class="sensor-flag" data-flag="ltr390" role="img" hidden><svg class="icon" aria-hidden="true"><use href="#i-flag"></use></svg></span>
                     </div>
-                </div>
-                <!-- Thermal comfort index: below the AQI gauge and the two columns, from the left margin of the left column, centered -->
+                </section>
+                <!-- Thermal comfort index; Reading Board places it below the AQI gauge. -->
                 <div class="comfort-display" id="comfort-display">
                     <div class="comfort-header">
                         <span class="comfort-title" id="comfort-title"></span>
@@ -163,7 +165,12 @@
             </div>
             <!-- Raw measurements of the two dust sensors (can be hidden in the settings) -->
             <div class="sensor-data" id="dust-tiles">
+                <h2 class="reading-group-title" data-i18n="layout_dust_sensors">Dust sensors</h2>
                 <div class="sensor-row">
+                    <h3 class="reading-group-title dust-concentration-heading">
+                        <span data-i18n="dust_concentration_group">Concentration (µg/m³)</span>
+                        <span class="sensor-source-labels"><span data-i18n="dust_sensor_1">Sensor 1</span><span data-i18n="dust_sensor_2">Sensor 2</span></span>
+                    </h3>
                     <div class="sensor-item">
                         <p class="tile-title">PM1.0</p>
                         <p class="tile-value" id="pm1.0_0">0</p>
@@ -181,6 +188,7 @@
                     </div>
                 </div>
                 <div class="sensor-row">
+                    <h3 class="reading-group-title" data-i18n="dust_particle_count_group">Particles per 0.1 L</h3>
                     <div class="sensor-item">
                         <p class="tile-title">PM0.3+(0.1L)</p>
                         <p class="tile-value" id="pm0.3plus_0">0</p>
@@ -306,6 +314,7 @@
                             <select id="dashboard-layout-select">
                                 <option value="original" data-i18n="layout_original">Original view</option>
                                 <option value="weather" data-i18n="layout_weather">Indoor Weather Brief</option>
+                                <option value="reading-board" data-i18n="layout_reading_board">Reading Board</option>
                             </select>
                         </label>
                         <p class="settings-hint" data-i18n="settings_layout_hint">Changes the dashboard layout in this browser; readings and sensor settings remain the same.</p>
