@@ -108,7 +108,7 @@ components:
 
 The interface is a quietly precise instrument panel: current conditions remain primary, detailed measurements stay close by, and controls recede unless needed. Calm neutral surfaces, direct values, gauge shapes, and status symbols make it easy to scan without decorative dashboard scaffolding.
 
-The system uses the familiar Original view as its established default and an optional Indoor Weather Brief with cool blue surfaces and ruled, compact reading groups. The login UI is outside this design scope.
+The default Overview keeps the familiar dashboard composition; Weather Brief uses cool blue surfaces and compact reading groups. Horizontal separators are omitted in Weather Brief. The login UI is outside this design scope.
 
 **Key Characteristics:**
 - Live readings are denser than a marketing interface but still scan at a glance.
@@ -118,7 +118,7 @@ The system uses the familiar Original view as its established default and an opt
 
 ## Colors
 
-The palette is neutral in the Original view, with restrained blue accents and pollutant-specific labels. The optional Weather Brief uses a cool blue atmosphere with green focus state and amber-aligned warnings.
+The Overview uses a neutral palette with restrained blue accents and pollutant-specific labels. Weather Brief uses a cool blue atmosphere with green focus state and amber-aligned warnings.
 
 ### Neutral
 - **Light page** (`#f4f4f4` to `#e2e2ea`): soft diagonal page background.
@@ -159,9 +159,9 @@ The palette is neutral in the Original view, with restrained blue accents and po
 
 The dashboard is centered in a maximum 1000px canvas with 24px vertical and 16px horizontal page padding. The Original main display uses a `1fr 240px 1fr` grid, placing pollutant readings, the AQI gauge, and environmental readings around the center.
 
-The notification and settings controls align to the visible dust-matrix edges, falling back to the main sensor display when dust tiles are hidden.
+The notification and settings controls align to the main sensor display in Weather Brief and Reading Board, and to the visible dust-matrix edges in Overview, falling back to the main display when dust tiles are hidden.
 
-At 768px and below, the Original view stacks the AQI arc and Thom DI bar above side-by-side pollutant and room-condition reading columns, followed by the dust readings. Those columns match the desktop's compact, unboxed, unheaded inline rows while retaining screen-reader headings. Below 320px, the reading columns stack for legibility. Dust tiles become a two-column grid at 480px and below. On desktop, the Weather Brief narrows to 600px, uses 144px sensor columns beside the 240px gauge, adds fine rule lines, and caps the comfort display at 420px. It remains mobile-stacked below 768px.
+At 768px and below, Overview stacks the AQI arc and Thom DI bar above side-by-side pollutant and room-condition reading columns, followed by the dust readings. Those columns match the desktop's compact, unboxed, unheaded inline rows while retaining screen-reader headings. Below 320px, the reading columns stack for legibility. Dust tiles become a two-column grid at 480px and below. On desktop, Weather Brief narrows to 600px, uses 144px sensor columns beside the 240px gauge, omits horizontal separators, and caps the comfort display at 420px. On mobile, it orders the AQI gauge, comfort bar, two columns of pollutant and room-condition tiles, then dust readings, preserving the existing chip styling.
 
 ## Elevation & Depth
 
@@ -196,7 +196,7 @@ Primary containers use 12px corners, with 16px corners reserved for large dialog
 
 ### Gauges
 - **AQI:** 240px canvas with an open arc, category bands, tick labels, and the dominant value centered below the title.
-- **Original view:** when available, the dial includes a compact, localized main-pollutant caption; the other layouts retain their existing gauge content.
+- **Overview:** when available, the dial includes a compact, localized main-pollutant caption; the other layouts retain their existing gauge content.
 - **Comfort:** 420px maximum in Weather Brief; segmented bar, 12px track, marker line, and visible boundary ticks.
 - **Behavior:** gauge colors follow the selected profile and palette rather than fixed category meaning.
 

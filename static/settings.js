@@ -594,14 +594,20 @@ function initSettingsTabs() {
 let headerAlignmentObserver;
 
 function alignDashboardHeader() {
+    const dashboard = document.querySelector('.dashboard');
     const header = document.querySelector('.header');
     const dustTiles = document.getElementById('dust-tiles');
-    const fallback = document.querySelector('.main-display');
+    const mainDisplay = document.querySelector('.main-display');
     const headerRect = header.getBoundingClientRect();
+    const mainDisplayRect = mainDisplay.getBoundingClientRect();
     const dustTilesRect = dustTiles.getBoundingClientRect();
-    const matrixRect = dustTilesRect.width ? dustTilesRect : fallback.getBoundingClientRect();
-    header.style.setProperty('--tiles-matrix-left-inset', `${matrixRect.left - headerRect.left}px`);
-    header.style.setProperty('--tiles-matrix-right-inset', `${headerRect.right - matrixRect.right}px`);
+    const alignmentRect = dashboard.dataset.layout === 'weather'
+        || dashboard.dataset.layout === 'reading-board'
+        || !dustTilesRect.width
+        ? mainDisplayRect
+        : dustTilesRect;
+    header.style.setProperty('--header-content-left-inset', `${alignmentRect.left - headerRect.left}px`);
+    header.style.setProperty('--header-content-right-inset', `${headerRect.right - alignmentRect.right}px`);
 }
 
 function observeDashboardHeader() {

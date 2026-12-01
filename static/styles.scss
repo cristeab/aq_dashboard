@@ -116,7 +116,7 @@ body {
     grid-column: 3;
     justify-self: end;
     margin-bottom: 0.2rem;
-    margin-right: var(--tiles-matrix-right-inset, 0px);
+    margin-right: var(--header-content-right-inset, 0px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -130,7 +130,7 @@ body {
 
   .notifications-container {
     position: absolute;
-    left: var(--tiles-matrix-left-inset, 0px);
+    left: var(--header-content-left-inset, 0px);
     bottom: 0.4rem;
     z-index: 30;
   }
@@ -171,14 +171,14 @@ body {
       grid-column: 1;
       grid-row: 2;
       justify-self: start;
-      margin-left: var(--tiles-matrix-left-inset, 0px);
+      margin-left: var(--header-content-left-inset, 0px);
     }
 
     > .header-right > .settings-btn {
       grid-column: 3;
       grid-row: 2;
       justify-self: end;
-      margin-right: var(--tiles-matrix-right-inset, 0px);
+      margin-right: var(--header-content-right-inset, 0px);
     }
   }
 }
@@ -1796,7 +1796,6 @@ body.dark-theme[data-dashboard-layout="weather"] {
     align-items: center;
     min-height: 24px;
     padding: 2px 0;
-    border-bottom: 1px solid var(--border-color);
     font-size: 0.95rem;
     white-space: nowrap;
   }
@@ -1879,7 +1878,6 @@ body.dark-theme[data-dashboard-layout="weather"] {
   }
 
   .dashboard[data-layout="weather"] .comfort-display {
-    border-top: 1px solid var(--border-color);
     padding-top: 6px;
   }
 }
@@ -1897,8 +1895,83 @@ body.dark-theme[data-dashboard-layout="weather"] {
   }
 
   .dashboard[data-layout="weather"] .main-display {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "aqi aqi"
+      "comfort comfort"
+      "pollutants conditions";
+    align-items: start;
+    justify-items: stretch;
+    column-gap: 8px;
+    row-gap: 12px;
     width: 100%;
     max-width: none;
+  }
+
+  .dashboard[data-layout="weather"] .main-display .aqi-display {
+    grid-area: aqi;
+    justify-self: center;
+  }
+
+  .dashboard[data-layout="weather"] .main-display .comfort-display {
+    grid-area: comfort;
+    justify-self: center;
+    width: 100%;
+  }
+
+  .dashboard[data-layout="weather"] .main-display .sensor-left {
+    grid-area: pollutants;
+  }
+
+  .dashboard[data-layout="weather"] .main-display .sensor-right {
+    grid-area: conditions;
+  }
+
+  .dashboard[data-layout="weather"] .main-display .sensor-left,
+  .dashboard[data-layout="weather"] .main-display .sensor-right {
+    align-content: start;
+    flex: none;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    justify-self: stretch;
+    min-width: 0;
+    order: unset;
+    width: 100%;
+  }
+
+  .dashboard[data-layout="weather"] .main-display .sensor-left .reading,
+  .dashboard[data-layout="weather"] .main-display .sensor-right .reading {
+    box-sizing: border-box;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .dashboard[data-layout="weather"] .main-display .sensor-left .reading > *,
+  .dashboard[data-layout="weather"] .main-display .sensor-right .reading > * {
+    min-width: 0;
+  }
+
+  .dashboard[data-layout="weather"] .main-display .sensor-left .reading-label,
+  .dashboard[data-layout="weather"] .main-display .sensor-left .reading-value,
+  .dashboard[data-layout="weather"] .main-display .sensor-right .reading-label,
+  .dashboard[data-layout="weather"] .main-display .sensor-right .reading-value {
+    overflow-wrap: break-word;
+  }
+
+  .dashboard[data-layout="weather"] .main-display .sensor-right .reading-value {
+    overflow: visible;
+    text-overflow: clip;
+  }
+}
+
+@media (max-width: 359px) {
+  .dashboard[data-layout="weather"] .main-display .sensor-right .reading {
+    gap: 4px;
+    padding-right: 8px;
+    padding-left: 8px;
+    font-size: 0.9rem;
   }
 }
 
