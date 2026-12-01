@@ -1059,7 +1059,7 @@ body.dark-theme {
       }
     }
 
-    /* phones: compact tabs, two rows instead of three */
+    /* phones: tabs wrap without hiding any destinations */
     @media (max-width: 480px) {
       gap: 4px;
       padding: 8px 12px;
@@ -1327,6 +1327,19 @@ body.dark-theme {
     color: #d93025;
     font-size: 0.85rem;
     font-weight: 600;
+  }
+
+  @media (max-width: 480px) {
+    button,
+    select,
+    input:not([type="checkbox"]) {
+      min-width: 44px;
+      min-height: 44px;
+    }
+
+    .settings-check {
+      min-height: 44px;
+    }
   }
 }
 

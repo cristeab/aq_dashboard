@@ -130,6 +130,8 @@
   "layout_air_pollutants": "Polluants atmosphériques",
   "layout_room_conditions": "Conditions de la pièce",
   "layout_dust_sensors": "Capteurs de particules 1 et 2",
+  "dust_sensor_1_label": "Capteur 1 : ",
+  "dust_sensor_2_label": "Capteur 2 : ",
   "dust_concentration_group": "Concentration (µg/m³)",
   "dust_particle_count_group": "Particules par 0,1 L",
   "settings_device_hint": "S'applique à tous les écrans et aux notifications.",

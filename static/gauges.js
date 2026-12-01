@@ -199,8 +199,7 @@ class BarGauge {
 		}
 
 		this.ticks.innerHTML = '';
-		let previousRight = -Infinity;
-		ticks.forEach(tick => {
+		const tickLabels = ticks.map(tick => {
 			// a tick is a value, or {value, label} (e.g. converted to °F, formatted for the language)
 			const value = typeof tick === 'object' ? tick.value : tick;
 			const label = document.createElement('span');
@@ -208,13 +207,17 @@ class BarGauge {
 			label.textContent = typeof tick === 'object' ? tick.label : formatTick(tick);
 			label.style.left = `${position(value)}%`;
 			this.ticks.appendChild(label);
+			return { label, left: label.style.left };
+		});
 
-			const bounds = label.getBoundingClientRect();
-			const shift = Math.max(0, previousRight + 4 - bounds.left);
+		const bounds = tickLabels.map(({ label }) => label.getBoundingClientRect());
+		let previousRight = -Infinity;
+		tickLabels.forEach(({ label, left }, index) => {
+			const shift = Math.max(0, previousRight + 4 - bounds[index].left);
 			if (shift) {
-				label.style.left = `calc(${label.style.left} + ${shift}px)`;
+				label.style.left = `calc(${left} + ${shift}px)`;
 			}
-			previousRight = label.getBoundingClientRect().right;
+			previousRight = bounds[index].right + shift;
 		});
 	}
 }

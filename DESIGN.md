@@ -55,8 +55,17 @@ typography:
     fontSize: "1.15rem"
     fontWeight: 700
     lineHeight: 1.2
+  supporting:
+    fontSize: "0.9rem"
+  compact:
+    fontSize: "0.85rem"
+  micro:
+    fontSize: "0.8rem"
 rounded:
+  micro: "3px"
+  xs: "4px"
   sm: "6px"
+  control: "8px"
   md: "12px"
   lg: "16px"
   pill: "999px"
@@ -66,6 +75,9 @@ spacing:
   sm: "8px"
   md: "12px"
   lg: "24px"
+  control: "6px"
+  compact: "10px"
+  page: "16px"
 components:
   icon-button:
     backgroundColor: "transparent"
@@ -84,7 +96,7 @@ components:
   settings-button:
     backgroundColor: "{colors.surface-light}"
     textColor: "{colors.text-light}"
-    rounded: "{rounded.sm}"
+    rounded: "{rounded.control}"
     padding: "7px 14px"
 ---
 
@@ -123,6 +135,7 @@ The palette is neutral in the Original view, with restrained blue accents and po
 - **Focus blue** (`#0b57d0` light / `#8ab4f8` dark): keyboard focus and selected states.
 - **Warning amber** (`#8a6d00` light / `#f2d04b` dark): sensor validation warnings.
 - **Alarm red** (`#c42b1c` light / `#ff8a80` dark): alarms and critical notices.
+- **Profile categories** and sensor-specific alarm tints remain data-driven semantic colors rather than global palette tokens.
 
 **The Status Is Shape Rule.** Status never relies on hue alone: category badges use circle, minus, triangle, or octagonal silhouettes with matching glyphs.
 
@@ -138,6 +151,7 @@ The palette is neutral in the Original view, with restrained blue accents and po
 - **AQI value** (`700`, `2.8em` within the gauge): dominant live result.
 - **Body** (`400`, `16px`, `1.5`): settings and notification copy.
 - **Label** (`600`, `0.75rem`, `0.05em`, uppercase): dust titles and instrument annotations.
+- **Supporting** (`0.9rem`), **compact** (`0.85rem`), and **micro** (`0.8rem`): hints, controls, and dense supporting copy.
 
 **The Readable Value Rule.** Keep full units and precise values visible. Use glyphic abbreviations only where the instrument key already establishes them.
 
@@ -175,6 +189,7 @@ Primary containers use 12px corners, with 16px corners reserved for large dialog
 - **Shape:** 12px corners in the Original layout; 4px corners and no shadow in the Weather Brief.
 - **Content:** uppercase 0.75rem title, then precise 1.15rem values.
 - **State:** hover translates upward 5px and scales 1.03 in the Original layout.
+- **Accessibility:** each value includes a visually hidden, localized Sensor 1 or Sensor 2 label; visible tiles remain unchanged.
 
 ### Gauges
 - **AQI:** 240px canvas with an open arc, category bands, tick labels, and the dominant value centered below the title.
@@ -185,7 +200,7 @@ Primary containers use 12px corners, with 16px corners reserved for large dialog
 - **Shape:** aligned to the dashboard display width, 16px corners, viewport-bounded height, fixed tab and footer areas, and independently scrollable body.
 - **Tabs:** wrapped pill tabs with a 999px radius and an accent-filled selected state.
 - **Controls:** 8px corners, muted borders, and compact 0.88rem action buttons.
-- **Mobile:** fills the viewport with 12px inset and full-height scrolling.
+- **Mobile:** fills the viewport with 12px inset and full-height scrolling; interactive controls have a minimum 44px hit area.
 
 ### Notifications
 - **Shape:** 12px corners on desktop and 16px corners full-screen on phones.

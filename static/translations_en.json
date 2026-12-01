@@ -130,6 +130,8 @@
   "layout_air_pollutants": "Air pollutants",
   "layout_room_conditions": "Room conditions",
   "layout_dust_sensors": "Dust sensors 1 and 2",
+  "dust_sensor_1_label": "Sensor 1: ",
+  "dust_sensor_2_label": "Sensor 2: ",
   "dust_concentration_group": "Concentration (µg/m³)",
   "dust_particle_count_group": "Particles per 0.1 L",
   "settings_device_hint": "Applies to all screens and to the notifications.",

@@ -75,14 +75,14 @@ def test_pmv_profile_options_and_validity():
 
 
 def test_dynamic_ui_translation_keys():
-    """Keys built at run time in the web interface (maintenance alarms, corrections, states)."""
+    """Keys generated or otherwise required by the web interface."""
     import json
     import os
     from dust_sensor_monitor import MESSAGES
     from pm_correction import PM25_CORRECTIONS
     keys = {f"maintenance_{code}" for code in MESSAGES} | {f"maintenance_{code}_action" for code in MESSAGES}
     keys |= {f"pm25_correction_{c}" for c in PM25_CORRECTIONS} | {f"dust_state_{s}" for s in ("learning", "monitoring", "alarm")}
-    keys |= {"secondary_ppd", "param_dust_sensors"}
+    keys |= {"secondary_ppd", "param_dust_sensors", "dust_sensor_1_label", "dust_sensor_2_label"}
     static = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "static")
     for language in ("en", "ro", "fr", "de"):
         with open(os.path.join(static, f"translations_{language}.json"), encoding="utf-8") as f:

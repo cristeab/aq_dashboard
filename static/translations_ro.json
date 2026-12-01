@@ -130,6 +130,8 @@
   "layout_air_pollutants": "Poluanți din aer",
   "layout_room_conditions": "Condiții din încăpere",
   "layout_dust_sensors": "Senzori de praf 1 și 2",
+  "dust_sensor_1_label": "Senzorul 1: ",
+  "dust_sensor_2_label": "Senzorul 2: ",
   "dust_concentration_group": "Concentrație (µg/m³)",
   "dust_particle_count_group": "Particule per 0,1 L",
   "settings_device_hint": "Se aplică tuturor ecranelor și notificărilor.",
