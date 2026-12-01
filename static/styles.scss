@@ -544,6 +544,17 @@ body {
       box-shadow: 0 0 4px rgba(255, 77, 79, 0.4);
       pointer-events: none;
 
+      &:not(.hidden)::after {
+        content: "";
+        position: absolute;
+        inset: -2px;
+        border: 1px solid #ff4d4f;
+        border-radius: 50%;
+        opacity: 0;
+        pointer-events: none;
+        animation: notification-arrival-ring 550ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+
       &.hidden {
         display: none;
       }
@@ -2047,6 +2058,10 @@ body.dark-theme[data-dashboard-layout="weather"] {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .notifications-container .notifications-btn .notification-dot:not(.hidden)::after {
+    animation: none;
+  }
+
   .dashboard .sensor-row .sensor-item,
   .dashboard .language-btn,
   .dashboard .theme-toggle-btn,
@@ -2062,6 +2077,18 @@ body.dark-theme[data-dashboard-layout="weather"] {
   .dashboard .theme-toggle-btn:active,
   .dashboard .settings-btn:hover {
     transform: none;
+  }
+}
+
+@keyframes notification-arrival-ring {
+  from {
+    opacity: 0.65;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(2.2);
   }
 }
 

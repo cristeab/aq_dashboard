@@ -207,6 +207,7 @@ Primary containers use 12px corners, with 16px corners reserved for large dialog
 - **Shape:** 12px corners on desktop and 16px corners full-screen on phones.
 - **Rows:** ruled by 1px borders, 0.9rem copy, timestamp in muted text.
 - **Maintenance:** restrained tinted red background and a 3px alarm accent.
+- **Unread arrival:** one brief expanding outline on the alert dot; it does not replay during refreshes and is omitted for reduced-motion preferences.
 
 ## Do's and Don'ts
 
