@@ -907,6 +907,7 @@ body.dark-theme {
 
   .bar-tick {
     position: absolute;
+    top: 0;
     transform: translateX(-50%);
     font-size: 11px;
     color: var(--muted-color);
@@ -1839,10 +1840,11 @@ body.dark-theme[data-dashboard-layout="weather"] {
   align-items: stretch;
   justify-self: stretch;
   align-self: stretch;
+  justify-content: space-between;
   width: 100%;
   min-width: 0;
   gap: 0;
-  padding-top: 4px;
+  padding-top: 0;
   box-sizing: border-box;
 }
 
@@ -1962,17 +1964,6 @@ body.dark-theme[data-dashboard-layout="weather"] {
 
 .dashboard[data-layout="reading-board"] .sensor-data .tile-title {
   grid-column: 1 / -1;
-}
-
-.dashboard[data-layout="reading-board"] .sensor-data .sensor-source-labels {
-  display: grid;
-  grid-template-columns: repeat(2, max-content);
-  gap: 12px;
-  color: var(--muted-color);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  line-height: 1.25;
 }
 
 .dashboard[data-layout="reading-board"] .sensor-data .tile-value {

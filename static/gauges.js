@@ -199,6 +199,7 @@ class BarGauge {
 		}
 
 		this.ticks.innerHTML = '';
+		let previousRight = -Infinity;
 		ticks.forEach(tick => {
 			// a tick is a value, or {value, label} (e.g. converted to °F, formatted for the language)
 			const value = typeof tick === 'object' ? tick.value : tick;
@@ -209,16 +210,11 @@ class BarGauge {
 			this.ticks.appendChild(label);
 
 			const bounds = label.getBoundingClientRect();
-			const overlaps = [...this.ticks.children].some(other => {
-				if (other === label) {
-					return false;
-				}
-				const otherBounds = other.getBoundingClientRect();
-				return bounds.left < otherBounds.right + 4 && bounds.right + 4 > otherBounds.left;
-			});
-			if (overlaps) {
-				label.remove();
+			const shift = Math.max(0, previousRight + 4 - bounds.left);
+			if (shift) {
+				label.style.left = `calc(${label.style.left} + ${shift}px)`;
 			}
+			previousRight = label.getBoundingClientRect().right;
 		});
 	}
 }
