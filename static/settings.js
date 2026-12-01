@@ -591,6 +591,29 @@ function initSettingsTabs() {
     });
 }
 
+let headerAlignmentObserver;
+
+function alignDashboardHeader() {
+    const header = document.querySelector('.header');
+    const dustTiles = document.getElementById('dust-tiles');
+    const fallback = document.querySelector('.main-display');
+    const headerRect = header.getBoundingClientRect();
+    const dustTilesRect = dustTiles.getBoundingClientRect();
+    const matrixRect = dustTilesRect.width ? dustTilesRect : fallback.getBoundingClientRect();
+    header.style.setProperty('--tiles-matrix-left-inset', `${matrixRect.left - headerRect.left}px`);
+    header.style.setProperty('--tiles-matrix-right-inset', `${headerRect.right - matrixRect.right}px`);
+}
+
+function observeDashboardHeader() {
+    const header = document.querySelector('.header');
+    const dustTiles = document.getElementById('dust-tiles');
+    const mainDisplay = document.querySelector('.main-display');
+    headerAlignmentObserver = new ResizeObserver(alignDashboardHeader);
+    [header, dustTiles, mainDisplay].forEach(element => headerAlignmentObserver.observe(element));
+    window.addEventListener('resize', alignDashboardHeader);
+    alignDashboardHeader();
+}
+
 function alignDashboardPanels() {
     const contentRect = document.querySelector('.main-display').getBoundingClientRect();
     const footerRect = document.querySelector('.footer').getBoundingClientRect();
@@ -625,6 +648,7 @@ async function openSettings() {
 
 function initSettings() {
     const dialog = document.getElementById('settings-dialog');
+    observeDashboardHeader();
     initSettingsTabs();
     document.getElementById('settings-btn').addEventListener('click', openSettings);
     document.getElementById('settings-close').addEventListener('click', () => dialog.close());
@@ -656,6 +680,7 @@ function initSettings() {
     });
     document.getElementById('dashboard-layout-select').addEventListener('change', event => {
         setDashboardLayout(event.target.value);
+        alignDashboardHeader();
         alignDashboardPanels();
     });
     document.getElementById('restore-defaults').addEventListener('click', restoreDefaults);

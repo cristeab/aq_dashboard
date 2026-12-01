@@ -159,7 +159,9 @@ The palette is neutral in the Original view, with restrained blue accents and po
 
 The dashboard is centered in a maximum 1000px canvas with 24px vertical and 16px horizontal page padding. The Original main display uses a `1fr 240px 1fr` grid, placing pollutant readings, the AQI gauge, and environmental readings around the center.
 
-At 768px and below, sensor groups wrap into compact chips under the AQI gauge. Dust tiles become a two-column grid at 480px and below. On desktop, the Weather Brief narrows to 600px, uses 144px sensor columns beside the 240px gauge, adds fine rule lines, and caps the comfort display at 420px. It remains mobile-stacked below 768px.
+The notification and settings controls align to the visible dust-matrix edges, falling back to the main sensor display when dust tiles are hidden.
+
+At 768px and below, the Original view stacks the AQI arc and Thom DI bar above side-by-side pollutant and room-condition reading columns, followed by the dust readings. Those columns match the desktop's compact, unboxed, unheaded inline rows while retaining screen-reader headings. Below 320px, the reading columns stack for legibility. Dust tiles become a two-column grid at 480px and below. On desktop, the Weather Brief narrows to 600px, uses 144px sensor columns beside the 240px gauge, adds fine rule lines, and caps the comfort display at 420px. It remains mobile-stacked below 768px.
 
 ## Elevation & Depth
 
@@ -194,6 +196,7 @@ Primary containers use 12px corners, with 16px corners reserved for large dialog
 
 ### Gauges
 - **AQI:** 240px canvas with an open arc, category bands, tick labels, and the dominant value centered below the title.
+- **Original view:** when available, the dial includes a compact, localized main-pollutant caption; the other layouts retain their existing gauge content.
 - **Comfort:** 420px maximum in Weather Brief; segmented bar, 12px track, marker line, and visible boundary ticks.
 - **Behavior:** gauge colors follow the selected profile and palette rather than fixed category meaning.
 

@@ -328,11 +328,14 @@ function updateAirIndex(air) {
     const valueEl = document.getElementById('aqi-value');
     const unitEl = document.getElementById('aqi-unit');
     const labelEl = document.getElementById('aqi-label');
+    const dominantEl = document.getElementById('aqi-dominant');
     const titleEl = document.getElementById('aqi-title');
     const canvas = document.getElementById('aqi-arc');
     ['pm25', 'pm10', 'no2', 'o3', 'co'].forEach(p => setBadge(document.getElementById(`dot-${p}`)));
     if (!profile) {
         aqiGauge.render({ bands: [], min: 0, max: 1, ticks: [], value: null });
+        dominantEl.textContent = '';
+        dominantEl.hidden = true;
         titleEl.textContent = '';
         valueEl.textContent = t('na');
         unitEl.textContent = '';
@@ -351,6 +354,11 @@ function updateAirIndex(air) {
     valueEl.textContent = localizeNumberText(air.display);
     unitEl.textContent = profile.kind === 'concentration' ? ` ${air.unit}` : '';
     labelEl.textContent = category ? tl(category.name) : '';
+    const dominant = profile.kind !== 'concentration' && air.dominant && air.dominant.length
+        ? air.dominant.map(pollutant => POLLUTANT_LABELS[pollutant] || pollutant).join(', ')
+        : '';
+    dominantEl.textContent = dominant ? t('main_pollutant').replace('{pollutant}', dominant) : '';
+    dominantEl.hidden = dashboardLayout() !== 'original' || !dominant;
     let description = t('gauge_aria').replace('{title}', title)
         .replace('{value}', valueEl.textContent + unitEl.textContent).replace('{category}', labelEl.textContent);
     if (air.dominant && air.dominant.length && profile.kind !== 'concentration') {

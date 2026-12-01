@@ -92,17 +92,6 @@ body {
   margin-bottom: 0.5rem;
   z-index: 20;
 
-  &::after {
-    content: '';
-    position: absolute;
-    left: 50%;
-    bottom: 0;
-    width: var(--tiles-matrix-width, 100%);
-    height: 1px;
-    background: var(--border-color);
-    transform: translateX(-50%);
-  }
-
   .header-center {
     display: flex;
     flex-direction: column;
@@ -141,7 +130,7 @@ body {
 
   .notifications-container {
     position: absolute;
-    left: var(--tiles-matrix-right-inset, 0px);
+    left: var(--tiles-matrix-left-inset, 0px);
     bottom: 0.4rem;
     z-index: 30;
   }
@@ -182,14 +171,14 @@ body {
       grid-column: 1;
       grid-row: 2;
       justify-self: start;
-      margin-left: -8px;
+      margin-left: var(--tiles-matrix-left-inset, 0px);
     }
 
     > .header-right > .settings-btn {
       grid-column: 3;
       grid-row: 2;
       justify-self: end;
-      margin-right: -8px;
+      margin-right: var(--tiles-matrix-right-inset, 0px);
     }
   }
 }
@@ -283,6 +272,15 @@ body {
         letter-spacing: 0.02em;
         margin-top: 2px;
         font-weight: 600;
+      }
+
+      .dashboard[data-layout="original"] & #aqi-dominant:not([hidden]) {
+        font-size: 0.68em;
+        line-height: 1.15;
+        letter-spacing: 0;
+        text-transform: none;
+        font-weight: 500;
+        margin-top: 3px;
       }
     }
 
@@ -396,6 +394,102 @@ body {
 @media (max-width: 600px) {
   .main-display {
     margin-top: 2px;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard[data-layout="original"] .main-display {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "aqi aqi"
+      "comfort comfort"
+      "pollutants conditions";
+    align-items: start;
+    justify-items: stretch;
+    width: 100%;
+    max-width: 100%;
+    column-gap: 8px;
+    row-gap: 12px;
+  }
+
+  .dashboard[data-layout="original"] .main-display .aqi-display {
+    grid-area: aqi;
+    justify-self: center;
+  }
+
+  .dashboard[data-layout="original"] .main-display .comfort-display {
+    grid-area: comfort;
+    justify-self: center;
+    max-width: 420px;
+    width: 100%;
+  }
+
+  .dashboard[data-layout="original"] .main-display .sensor-left {
+    grid-area: pollutants;
+  }
+
+  .dashboard[data-layout="original"] .main-display .sensor-right {
+    grid-area: conditions;
+  }
+
+  .dashboard[data-layout="original"] .main-display .sensor-left,
+  .dashboard[data-layout="original"] .main-display .sensor-right {
+    align-items: stretch;
+    align-self: start;
+    flex: none;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 4px;
+    justify-content: flex-start;
+    justify-self: stretch;
+    min-width: 0;
+    order: unset;
+    width: 100%;
+  }
+
+  .dashboard[data-layout="original"] .main-display .sensor-left .reading,
+  .dashboard[data-layout="original"] .main-display .sensor-right .reading {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    width: fit-content;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 26px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-sizing: border-box;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
+  .dashboard[data-layout="original"] .main-display .sensor-right .reading {
+    gap: 10px;
+  }
+
+  .dashboard[data-layout="original"] .main-display .reading-value {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (max-width: 319px) {
+  .dashboard[data-layout="original"] .main-display {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "aqi"
+      "comfort"
+      "pollutants"
+      "conditions";
   }
 }
 
